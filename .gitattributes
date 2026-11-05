@@ -1,0 +1,4 @@
+# Les PDF générés (logos) sont écrits en caractères lisibles : sans cette ligne, git
+# les prend pour du texte et convertit leurs fins de ligne, ce qui décale la table
+# d'index interne du PDF et peut le corrompre. « binary » = aucune conversion.
+*.pdf binary
