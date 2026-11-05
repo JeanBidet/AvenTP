@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} - aménagements extérieurs`;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} - Aménagements extérieurs`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Image de partage (réseaux sociaux, messageries) : recadrée au format 1200 x 630 au
