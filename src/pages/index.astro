@@ -24,16 +24,16 @@ import logoSource from "../assets/img/logo.png";
 // la courbe est franche sur les grandes cartes et ne dégénère qu'au plus étroit.
 // Un seul endroit à changer pour l'ajuster : les quatre valeurs ci-dessous.
 const types = [
-  { title: "Allées", img: imgAllee,
+  { title: "Allées", text: "Pavés, dalles, gravier stabilisé ou béton désactivé.", img: imgAllee,
     alt: "Allée pavée bordée de graminées le long d'une maison", href: "/realisations#allees",
     shape: "rounded-[88px_88px_16px_16px]" },                        // porte : arrondie en haut
-  { title: "Terrasses", img: imgTerrasse,
+  { title: "Terrasses", text: "Bois, composite, pierre ou carrelage sur plot.", img: imgTerrasse,
     alt: "Terrasse pavée avec marches en dalles noires", href: "/realisations#terrasses",
     shape: "rounded-[88px_16px_88px_16px]" },                        // diagonale haut-gauche / bas-droite
-  { title: "Clôtures", img: imgCloture,
+  { title: "Clôtures", text: "Clôtures, portails, brise-vue et murets.", img: imgCloture,
     alt: "Muret en pierre et lames d'ardoise avec pilier", href: "/realisations#clotures",
     shape: "rounded-[88px_16px_16px_16px]" },                        // un seul coin, haut-gauche
-  { title: "Piscines", img: imgPiscine,
+  { title: "Piscines", text: "Terrassement de la fosse, plages et abords.", img: imgPiscine,
     alt: "Piscine entourée d'une plage en pierre", href: "/realisations#piscines",
     shape: "rounded-[16px_16px_88px_88px]" },                        // porte inversée : arrondie en bas
 ];
@@ -127,9 +127,12 @@ const featured = (await getCollection("realisations", ({ data }) => data.feature
                   class="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-105 lg:h-[300px]"
                 />
               </div>
-              <div class="flex items-baseline gap-2.5">
-                <span class="font-display text-sm font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h3 class="font-display text-2xl font-bold group-hover:text-accent">{t.title}</h3>
+              <div>
+                <div class="flex items-baseline gap-2.5">
+                  <span class="font-display text-sm font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 class="font-display text-2xl font-bold group-hover:text-accent">{t.title}</h3>
+                </div>
+                <p class="mt-2 text-[15px] leading-relaxed text-muted">{t.text}</p>
               </div>
             </a>
           </li>
