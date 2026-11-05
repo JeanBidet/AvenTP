@@ -14,10 +14,7 @@ import imgPose from "../assets/img/services-pose-paves.jpg";
 /**
  * Déroulé d'un chantier type, en cinq étapes.
  *
- * Chaque étape porte un `texte` (ce qui se passe, vrai pour le métier) et un
- * `aRemplir` optionnel (engagements propres à l'entreprise : délais, gratuité,
- * garanties). Ces derniers restent entre crochets tant qu'AvenTP ne les a pas
- * fournis — les inventer donnerait des promesses commerciales fausses.
+ * Chaque étape porte un `texte` (ce qui se passe, vrai pour le métier).
  *
  * Chaque étape a aussi une `photo` de vrai chantier. Toutes en ont une : les étapes
  * ont la même hauteur (pour que la courbe garde un rythme régulier), donc une étape
@@ -28,8 +25,6 @@ const etapes = [
     titre: "Premier échange",
     texte:
       "Vous décrivez votre projet : ce que l'espace ne vous permet pas aujourd'hui, ce que vous voudriez en faire, comment vous l'utilisez au quotidien. On parle usage avant de parler matériaux, parce qu'une allée carrossable, un coin repas et une zone de jeux n'imposent pas les mêmes contraintes de structure. La visite sur place complète l'échange : accès du terrain aux engins, pente, nature du sol, écoulement des eaux.",
-    aRemplir:
-      "Visite et devis gratuits, sous [X] jours, dans un rayon de [X] km autour de [Ville].",
     photo: imgTerrain,
     alt: "Terrain encore brut derrière une maison : pelouse clairsemée, arbres et sous-bois",
   },
@@ -37,8 +32,6 @@ const etapes = [
     titre: "Prise de cotes",
     texte:
       "Relevé du terrain : dimensions, différences de niveau, pentes, réseaux enterrés et limites de propriété. C'est l'étape qui conditionne tout le reste, parce qu'elle fixe les quantités — surface à paver, volume de terre à décaisser et à évacuer, linéaire de bordure. Un relevé soigné, c'est un devis qui n'a pas à être corrigé en cours de chantier.",
-    aRemplir:
-      "Les déclarations de travaux (DT-DICT) pour le repérage des réseaux enterrés sont faites par nos soins avant le chantier.",
     photo: imgNiveau,
     alt: "Gros plan sur la bulle d'un niveau de chantier jaune",
   },
@@ -53,8 +46,6 @@ const etapes = [
     titre: "Devis",
     texte:
       "Un devis clair et détaillé : préparation et terrassement, fournitures, main-d'œuvre, évacuation des déblais. Ce détail n'est pas cosmétique — il vous permet d'arbitrer, de réduire une surface ou de changer un matériau, sans avoir à reprendre le projet depuis le début.",
-    aRemplir:
-      "Devis valable [X] mois. Acompte de [X] % à la commande, solde à la réception des travaux.",
     photo: imgDevis,
     alt: "Un professionnel en gilet de sécurité annote un document sur un plan",
   },
@@ -62,8 +53,6 @@ const etapes = [
     titre: "Réalisation",
     texte:
       "Terrassement et décaissement, fond de forme, drainage si le terrain le demande, pose, finitions, puis nettoyage et évacuation. Le chantier se déroule avec un interlocuteur unique, du premier coup de godet à la réception des travaux.",
-    aRemplir:
-      "Démarrage sous [X] semaines après acceptation du devis, pour un chantier de [X] jours en moyenne. Travaux couverts par une garantie décennale.",
     photo: imgPose,
     alt: "Pose de pavés en cours sur un lit de pose, le long d'une maison",
   },
@@ -161,7 +150,6 @@ const etapes = [
               <p class="eyebrow">Étape {String(i + 1).padStart(2, "0")}</p>
               <h3 class="font-display text-2xl font-bold tracking-tight lg:text-[28px]">{e.titre}</h3>
               <p class="text-[17px] leading-relaxed text-muted">{e.texte}</p>
-              {e.aRemplir && <p class="text-[15px] leading-relaxed text-faint">{e.aRemplir}</p>}
             </div>
 
             {/*
