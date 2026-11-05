@@ -46,15 +46,13 @@ const etapes = [
     titre: "Choix des matériaux",
     texte:
       "Pavés, dalles, bois, composite, gravier stabilisé, béton désactivé : chaque option se juge sur trois critères — l'usage qu'elle doit supporter, l'entretien qu'elle demande, le budget. L'orientation se fait vers ce qui tient dans la durée à votre exposition et sur votre type de sol, plutôt que vers ce qui photographie le mieux.",
-    aRemplir:
-      "Échantillons apportés sur place et plan d'implantation fourni avant toute décision.",
     photo: imgMateriaux,
     alt: "Terrasse associant pavés aux tons clairs et dalles noires pour l'emmarchement",
   },
   {
     titre: "Devis",
     texte:
-      "Un devis détaillé poste par poste : préparation et terrassement, fournitures, main-d'œuvre, évacuation des déblais. Ce découpage n'est pas cosmétique — il vous permet d'arbitrer, de réduire une surface ou de changer un matériau, sans avoir à reprendre le projet depuis le début.",
+      "Un devis clair et détaillé : préparation et terrassement, fournitures, main-d'œuvre, évacuation des déblais. Ce détail n'est pas cosmétique — il vous permet d'arbitrer, de réduire une surface ou de changer un matériau, sans avoir à reprendre le projet depuis le début.",
     aRemplir:
       "Devis valable [X] mois. Acompte de [X] % à la commande, solde à la réception des travaux.",
     photo: imgDevis,
@@ -163,7 +161,7 @@ const etapes = [
               <p class="eyebrow">Étape {String(i + 1).padStart(2, "0")}</p>
               <h3 class="font-display text-2xl font-bold tracking-tight lg:text-[28px]">{e.titre}</h3>
               <p class="text-[17px] leading-relaxed text-muted">{e.texte}</p>
-              <p class="text-[15px] leading-relaxed text-faint">{e.aRemplir}</p>
+              {e.aRemplir && <p class="text-[15px] leading-relaxed text-faint">{e.aRemplir}</p>}
             </div>
 
             {/*
