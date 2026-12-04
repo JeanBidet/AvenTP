@@ -11,6 +11,15 @@
   Générer le PDF (à envoyer à l'imprimeur) :
     chromium --headless --no-pdf-header-footer --print-to-pdf=carte-visite.pdf carte-visite.html
 
+  Puis la version pour l'imprimeur, textes vectorisés (plus aucune police à
+  intégrer : chaque lettre devient un tracé) :
+    gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dNoOutputFonts \
+       -sColorConversionStrategy=RGB -dProcessColorModel=/DeviceRGB \
+       -dDownsampleColorImages=false -dDownsampleGrayImages=false \
+       -dAutoFilterColorImages=false -dAutoFilterGrayImages=false \
+       -dColorImageFilter=/FlateEncode -dGrayImageFilter=/FlateEncode \
+       -sOutputFile=carte-visite-vistaprint.pdf carte-visite.pdf
+
   Les valeurs entre crochets sont à remplacer, comme sur le site.
 -->
 <html lang="fr">
