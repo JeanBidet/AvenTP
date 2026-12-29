@@ -16,18 +16,18 @@
 declare(strict_types=1);
 
 // ---------------------------------------------------------------------------
-// À RENSEIGNER
+// Adresses
 // ---------------------------------------------------------------------------
 
 /** Boîte qui reçoit les demandes. */
-const DESTINATAIRE = '[EMAIL]';
+const DESTINATAIRE = 'contact@aventp.fr';
 
 /**
  * Expéditeur technique. Doit être une adresse du domaine hébergé chez OVH :
  * une adresse extérieure (gmail, orange…) ferait passer le message pour une
  * usurpation et l'enverrait en indésirables.
  */
-const EXPEDITEUR = '[ADRESSE@VOTRE-DOMAINE.FR]';
+const EXPEDITEUR = 'contact@aventp.fr';
 
 /** Page de confirmation et page du formulaire, pour les redirections. */
 const PAGE_MERCI = '/merci/';
