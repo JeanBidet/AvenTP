@@ -7,9 +7,9 @@ export const site = {
   tagline: "Terrassement · Aménagement extérieur",
   description:
     "AvenTP, entreprise de terrassement et d'aménagement extérieur : allées, terrasses, clôtures et abords de piscine.",
-  phone: "[TÉLÉPHONE]",
-  phoneHref: "tel:+33000000000",
-  email: "[EMAIL]",
+  phone: "06 32 09 34 49",
+  phoneHref: "tel:+33632093449",
+  email: "contact@aventp.fr",
   address: "[ADRESSE, CODE POSTAL, VILLE]",
   socials: [
     { name: "Facebook", icon: "facebook", href: "#" },
