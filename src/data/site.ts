@@ -10,7 +10,7 @@ export const site = {
   phone: "06 32 09 34 49",
   phoneHref: "tel:+33632093449",
   email: "contact@aventp.fr",
-  address: "[ADRESSE, CODE POSTAL, VILLE]",
+  address: "46 route de Kergazuel, 29930 Pont-Aven",
   socials: [
     { name: "Facebook", icon: "facebook", href: "#" },
     { name: "Instagram", icon: "instagram", href: "#" },
