@@ -19,7 +19,11 @@ const grandes = await Promise.all(
 const count = (c: Category) => projects.filter((p) => p.data.category === c).length;
 const filters = [
   { id: "tous", label: "Tous", count: projects.length },
-  ...(Object.entries(categories) as [Category, string][]).map(([id, label]) => ({ id, label, count: count(id) })),
+  // Une catégorie sans chantier n'affiche pas de bouton : un filtre « Piscines 0 »
+  // donnerait une page vide. Elle réapparaît dès qu'une fiche y est ajoutée.
+  ...(Object.entries(categories) as [Category, string][])
+    .map(([id, label]) => ({ id, label, count: count(id) }))
+    .filter((f) => f.count > 0),
 ];
 ---
 
@@ -99,6 +103,7 @@ const filters = [
       <div class="flex flex-col items-center gap-1 px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-center lg:pb-8">
         <p data-lb-categorie class="eyebrow"></p>
         <p data-lb-titre class="font-display text-xl font-bold tracking-tight lg:text-2xl"></p>
+        <p data-lb-description class="text-[15px] text-muted"></p>
         <p class="text-xs text-faint sm:hidden">Glissez pour passer d'une photo à l'autre</p>
       </div>
     </div>
@@ -156,6 +161,7 @@ const filters = [
     const compteur = $("[data-lb-compteur]");
     const titre = $("[data-lb-titre]");
     const categorie = $("[data-lb-categorie]");
+    const description = $("[data-lb-description]");
     const scene = $("[data-lb-scene]");
 
     const cartes = [...document.querySelectorAll<HTMLAnchorElement>("[data-zoom]")];
@@ -171,6 +177,7 @@ const filters = [
       img.alt = a.dataset.alt ?? "";
       titre.textContent = a.dataset.titre ?? "";
       categorie.textContent = a.dataset.categorie ?? "";
+      description.textContent = a.dataset.description ?? "";
       compteur.textContent = `${index + 1} / ${liste.length}`;
       // Précharge la suivante : le passage à la photo d'après est instantané.
       const suivante = liste[(index + 1) % liste.length];

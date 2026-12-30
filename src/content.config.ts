@@ -15,8 +15,8 @@ const realisations = defineCollection({
     z.object({
       title: z.string(),
       category: z.enum(categoryIds),
-      city: z.string().default("[Ville]"),
-      year: z.string().default("[Année]"),
+      /** Une phrase sous le titre : ce qui a été fait, en quelques mots */
+      description: z.string(),
       image: image(),
       alt: z.string(),
       /** Affiché dans le diaporama de l'accueil */
