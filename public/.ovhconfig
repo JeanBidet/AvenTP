@@ -1,8 +1,9 @@
 ; Configuration de l'hébergement web OVH, lue à la racine du site (dossier www/).
 ; envoi.php utilise le type de retour « never » : il lui faut PHP 8.1 au minimum.
-; Sans ce fichier, OVH applique sa version par défaut, qui peut être plus ancienne.
+; L'hébergement tourne en PHP 8.4 : on fixe cette version pour qu'elle ne change pas
+; sans prévenir (un .ovhconfig plus ancien que l'hébergement la ferait redescendre).
 app.engine=php
-app.engine.version=8.3
+app.engine.version=8.4
 http.firewall=none
 environment=production
 container.image=stable64

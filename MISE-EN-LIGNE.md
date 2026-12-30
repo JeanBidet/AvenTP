@@ -30,16 +30,18 @@ Pour les retrouver tous : `grep -rn "\[[A-ZÉ]" src`.
 ## 2. Préparation technique — fait
 
 - [x] `public/envoi.php` : destinataire et expéditeur `contact@aventp.fr`.
-- [x] `public/.ovhconfig` : PHP 8.3 (le formulaire exige PHP ≥ 8.1).
+- [x] `public/.ovhconfig` : PHP 8.4 (le formulaire exige PHP ≥ 8.1).
 - [x] `public/.htaccess` : page 404, redirection vers `https://www.aventp.fr`, cache.
 - [x] `public/.user.ini` : limites d'envoi des photos.
 
 ## 3. Chez OVH
 
-- [ ] Le domaine `aventp.fr` est bien acheté (il est imprimé sur la carte de visite).
-- [ ] Hébergement web (Starter ou Perso) rattaché à ce domaine.
-- [ ] Boîte mail `contact@aventp.fr` créée (espace client → Emails). Sans elle, le
-      formulaire et l'email de la carte ne mènent nulle part.
+- [x] Domaine `aventp.fr` et hébergement gratuit 100 Mo (PHP 8.4).
+- [x] Redirection `contact@aventp.fr` → Gmail (l'offre du domaine n'a pas de boîte).
+- [ ] Pouvoir répondre en tant que `contact@aventp.fr` depuis Gmail (Brevo + SPF) :
+      étapes détaillées dans le `README.md`.
+- [ ] Vérifier que l'offre gratuite autorise `mail()` (sinon le formulaire ne part
+      pas) et que `dist/` tient dans les 100 Mo (`du -sh dist`).
 - [ ] Certificat SSL (gratuit) activé sur l'hébergement : il faut le cadenas avant
       d'activer la redirection https, sinon le site devient inaccessible.
 
