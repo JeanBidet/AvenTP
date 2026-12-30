@@ -18,7 +18,12 @@ interface Props {
    * la carte devient un lien vers cette image : sans JavaScript le lien ouvre
    * simplement la photo, avec JavaScript la visionneuse l'intercepte.
    */
-  zoom?: { src: string; srcset: string };
+  zoom?: {
+    src: string;
+    srcset: string;
+    /** Grande version de la photo « avant », si la fiche en a une */
+    avant?: { src: string; srcset: string; alt: string };
+  };
 }
 
 const {
@@ -29,7 +34,7 @@ const {
   coloriseAuSurvol = false,
   zoom,
 } = Astro.props;
-const { title, category, description, image, alt } = project.data;
+const { title, category, description, image, alt, avant } = project.data;
 
 // <a> si la carte s'agrandit, <div> sinon. Un lien peut contenir une <figure>
 // (un <button> non : il n'accepte que du contenu « en ligne »).
@@ -49,6 +54,11 @@ const Enveloppe = zoom ? "a" : "div";
     "data-alt": alt,
     "data-titre": title,
     "data-description": description,
+    ...(zoom.avant && {
+      "data-avant-src": zoom.avant.src,
+      "data-avant-srcset": zoom.avant.srcset,
+      "data-avant-alt": zoom.avant.alt,
+    }),
     "data-categorie": categories[category],
     "aria-label": `Agrandir la photo : ${title}`,
   }}
@@ -69,10 +79,19 @@ const Enveloppe = zoom ? "a" : "div";
       class:list={["w-full object-cover", imgClass]}
     />
     {coloriseAuSurvol && <span class="survol-voile" aria-hidden="true"></span>}
-    {showTag && (
-      <span class="absolute top-4 left-4 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold tracking-wider text-accent uppercase">
-        {categories[category]}
-      </span>
+    {(showTag || avant) && (
+      <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+        {showTag && (
+          <span class="rounded-full bg-ink px-3 py-1.5 text-xs font-semibold tracking-wider text-accent uppercase">
+            {categories[category]}
+          </span>
+        )}
+        {avant && (
+          <span class="rounded-full bg-accent px-3 py-1.5 text-xs font-semibold tracking-wider text-ink uppercase">
+            Avant / Après
+          </span>
+        )}
+      </div>
     )}
   </div>
   <figcaption class="flex flex-col gap-1">

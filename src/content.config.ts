@@ -19,6 +19,12 @@ const realisations = defineCollection({
       description: z.string(),
       image: image(),
       alt: z.string(),
+      /**
+       * Photo « avant » facultative. Si elle est présente, la carte porte
+       * l'étiquette « Avant / Après » et la visionneuse permet de passer de l'une
+       * à l'autre. « image » reste la photo « après », celle de la carte.
+       */
+      avant: z.object({ image: image(), alt: z.string() }).optional(),
       /** Affiché dans le diaporama de l'accueil */
       featured: z.boolean().default(false),
       /** Tri : plus petit = affiché en premier */

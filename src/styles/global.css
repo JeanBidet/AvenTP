@@ -205,6 +205,20 @@
 }
 .lightbox-ouverte { overflow: hidden; }
 
+/* Boutons Avant / Après de la visionneuse : pastille turquoise sur le choix actif. */
+@utility lb-vue {
+  min-height: 2.5rem;
+  border-radius: 9999px;
+  padding-inline: 1.25rem;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-muted);
+  transition: background-color 200ms, color 200ms;
+  &[aria-pressed="true"] { background-color: var(--color-accent); color: var(--color-ink); }
+  &:hover:not([aria-pressed="true"]) { color: white; }
+}
+
 @utility lb-bouton {
   @apply grid size-12 cursor-pointer place-items-center rounded-full border border-line-strong bg-ink/70 text-white transition-colors hover:border-accent hover:text-accent;
 }

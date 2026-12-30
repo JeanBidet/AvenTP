@@ -14,6 +14,10 @@ const projects = (await getCollection("realisations")).sort((a, b) => a.data.ord
 const grandes = await Promise.all(
   projects.map((p) => getImage({ src: p.data.image, widths: [960, 1600], format: "webp" })),
 );
+// Même chose pour la photo « avant » des fiches qui en ont une (null sinon).
+const grandesAvant = await Promise.all(
+  projects.map((p) => p.data.avant && getImage({ src: p.data.avant.image, widths: [960, 1600], format: "webp" })),
+);
 
 // Compteurs calculés au build à partir des fiches : ajouter un fichier Markdown suffit.
 const count = (c: Category) => projects.filter((p) => p.data.category === c).length;
@@ -69,7 +73,13 @@ const filters = [
             imgClass="h-[320px] rounded-2xl"
             eager={i < 3}
             coloriseAuSurvol
-            zoom={{ src: grandes[i].src, srcset: grandes[i].srcSet.attribute }}
+            zoom={{
+              src: grandes[i].src,
+              srcset: grandes[i].srcSet.attribute,
+              avant: grandesAvant[i] && p.data.avant
+                ? { src: grandesAvant[i].src, srcset: grandesAvant[i].srcSet.attribute, alt: p.data.avant.alt }
+                : undefined,
+            }}
           />
         </li>
       ))}
@@ -104,6 +114,11 @@ const filters = [
         <p data-lb-categorie class="eyebrow"></p>
         <p data-lb-titre class="font-display text-xl font-bold tracking-tight lg:text-2xl"></p>
         <p data-lb-description class="text-[15px] text-muted"></p>
+        <!-- Bascule avant / après : affichée seulement pour les fiches qui ont une photo « avant ». -->
+        <div data-lb-bascule role="group" aria-label="Voir avant ou après les travaux" class="mt-2 hidden gap-1 rounded-full border border-line-strong p-1">
+          <button type="button" data-lb-vue="avant" class="lb-vue">Avant</button>
+          <button type="button" data-lb-vue="apres" class="lb-vue">Après</button>
+        </div>
         <p class="text-xs text-faint sm:hidden">Glissez pour passer d'une photo à l'autre</p>
       </div>
     </div>
@@ -162,19 +177,33 @@ const filters = [
     const titre = $("[data-lb-titre]");
     const categorie = $("[data-lb-categorie]");
     const description = $("[data-lb-description]");
+    const bascule = $("[data-lb-bascule]");
+    const boutonsVue = [...dlg.querySelectorAll<HTMLButtonElement>("[data-lb-vue]")];
     const scene = $("[data-lb-scene]");
 
     const cartes = [...document.querySelectorAll<HTMLAnchorElement>("[data-zoom]")];
     let liste: HTMLAnchorElement[] = [];
     let index = 0;
 
+    // Affiche la photo « après » (par défaut) ou « avant » de la carte courante.
+    const afficher = (vue: "avant" | "apres") => {
+      const a = liste[index];
+      const avant = vue === "avant";
+      img.style.opacity = "0"; // fondu : la nouvelle photo apparaît une fois chargée
+      img.srcset = (avant ? a.dataset.avantSrcset : a.dataset.srcset) ?? "";
+      img.src = (avant ? a.dataset.avantSrc : a.href) ?? "";
+      img.alt = (avant ? a.dataset.avantAlt : a.dataset.alt) ?? "";
+      boutonsVue.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lbVue === vue)));
+    };
+    boutonsVue.forEach((b) => b.addEventListener("click", () => afficher(b.dataset.lbVue as "avant" | "apres")));
+
     const montrer = (i: number) => {
       index = (i + liste.length) % liste.length; // boucle : après la dernière, la première
       const a = liste[index];
-      img.style.opacity = "0"; // fondu : la nouvelle photo apparaît une fois chargée
-      img.srcset = a.dataset.srcset ?? "";
-      img.src = a.href;
-      img.alt = a.dataset.alt ?? "";
+      bascule.classList.toggle("hidden", !a.dataset.avantSrc);
+      bascule.classList.toggle("flex", !!a.dataset.avantSrc);
+      if (a.dataset.avantSrc) Object.assign(new Image(), { sizes: "100vw", srcset: a.dataset.avantSrcset ?? "" });
+      afficher("apres");
       titre.textContent = a.dataset.titre ?? "";
       categorie.textContent = a.dataset.categorie ?? "";
       description.textContent = a.dataset.description ?? "";
