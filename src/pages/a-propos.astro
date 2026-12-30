@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 import chantier from "../assets/img/allee-beton-courbe.jpg";
+import portrait from "../assets/img/portrait-vincent.jpg";
 
 /**
  * Page de présentation, volontairement courte : qui c'est, ce qu'il sait faire,
@@ -48,17 +49,18 @@ const qualifications = [
   <section class="py-14 lg:py-20" aria-labelledby="portrait-titre">
     <div class="container-site grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
       {/*
-        Emplacement du portrait, laissé vide plutôt que rempli par une photo
-        d'agence : une tête d'inconnu sur une page qui raconte un vrai parcours se
-        repère au premier coup d'œil. Le cadre tient déjà la proportion finale.
+        Portrait en 4:5 : object-cover remplit le cadre en rognant ce qui dépasse,
+        object-top garde le haut (le visage). Largeur plafonnée à 22rem pour ne pas
+        devenir immense sur tablette, où la page passe sur une colonne.
+        widths + sizes : le navigateur choisit la plus petite version suffisante.
       */}
-      <div class="flex aspect-[4/5] flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-line-strong bg-card px-8 text-center">
-        <span class="h-px w-12 bg-line-strong" aria-hidden="true"></span>
-        <p class="text-[15px] leading-relaxed text-faint">
-          [PHOTO — portrait sur un chantier, cadrage vertical, 1200 × 1500 px environ.
-          À déposer dans <code class="text-muted">src/assets/img/</code>.]
-        </p>
-      </div>
+      <Image
+        src={portrait}
+        alt="Portrait de Vincent Le Fresne, fondateur d'AvenTP"
+        widths={[480, 720, 1000]}
+        sizes="(min-width: 400px) 22rem, 100vw"
+        class="aspect-[4/5] w-full max-w-[22rem] rounded-2xl object-cover object-top"
+      />
 
       <div class="flex flex-col gap-7">
         <div class="flex flex-col gap-2">
