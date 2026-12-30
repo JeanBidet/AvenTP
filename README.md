@@ -118,6 +118,24 @@ Ce qui demande des informations que seule l'entreprise a :
 - **Mettre à jour `Sitemap:`** dans `public/robots.txt` si le domaine change.
 - **Renseigner les liens des réseaux sociaux** dans `site.socials` (ils pointent
   sur `#`), ou retirer les entrées inutiles.
+- **Finir l'adresse `contact@aventp.fr`.** L'offre e-mail OVH du domaine ne comprend
+  que des redirections (aucune boîte). Fait : la redirection
+  `contact@aventp.fr` → `aventplefresne@gmail.com` (créée le 30/12/2026). Reste, pour
+  pouvoir *répondre* depuis Gmail en tant que `contact@aventp.fr` gratuitement :
+  1. Créer un compte gratuit sur [Brevo](https://www.brevo.com) et y ajouter le
+     domaine `aventp.fr` (Paramètres → Expéditeurs, domaines et IP dédiées → Domaines).
+  2. Ajouter dans la zone DNS OVH les enregistrements fournis par Brevo (code de
+     vérification, DKIM, DMARC). **Ne pas créer un second SPF** : modifier l'existant
+     `v=spf1 include:mx.ovh.com -all` en
+     `v=spf1 include:mx.ovh.com include:spf.brevo.com -all` (un seul SPF par domaine,
+     sinon les deux sont invalides).
+  3. Dans Gmail : Paramètres → Comptes → « Envoyer des e-mails en tant que » →
+     `contact@aventp.fr`, SMTP `smtp-relay.brevo.com`, port 587, identifiants SMTP
+     de Brevo. Le code de confirmation arrive via la redirection.
+  4. Dans `public/envoi.php` : `EXPEDITEUR` = `contact@aventp.fr`, `DESTINATAIRE` =
+     `contact@aventp.fr` (ou directement l'adresse Gmail), puis envoyer une demande
+     de test. L'hébergement est l'offre gratuite 100 Mo (PHP 8.4) : vérifier que
+     `dist/` y tient et que `mail()` y est autorisé.
 
 Déjà en place : formulaire reçu par `public/envoi.php` avec page de confirmation `/merci`,
 mentions légales et politique de confidentialité reliées au pied de page,
