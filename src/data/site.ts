@@ -14,7 +14,6 @@ export const site = {
   socials: [
     { name: "Facebook", icon: "facebook", href: "#" },
     { name: "Instagram", icon: "instagram", href: "#" },
-    { name: "LinkedIn", icon: "linkedin", href: "#" },
   ],
 } as const;
 
