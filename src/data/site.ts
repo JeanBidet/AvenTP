@@ -7,10 +7,10 @@ export const site = {
   tagline: "Terrassement · Aménagement extérieur",
   description:
     "AvenTP, entreprise de terrassement et d'aménagement extérieur : allées, terrasses, clôtures et abords de piscine.",
-  phone: "[TÉLÉPHONE]",
-  phoneHref: "tel:+33000000000",
-  email: "[EMAIL]",
-  address: "[ADRESSE, CODE POSTAL, VILLE]",
+  phone: "06 32 09 34 49",
+  phoneHref: "tel:+33632093449",
+  email: "contact@aventp.fr",
+  address: "46 route de Kergazuel, 29930 Pont-Aven",
   socials: [
     { name: "Facebook", icon: "facebook", href: "#" },
     { name: "Instagram", icon: "instagram", href: "#" },
